@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی رستوران هانی | Taste of Persian Food</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-red: #c8102e;
+            --light-red: #f8e8e8;
+            --dark-red: #a00d25;
+            --primary-white: #ffffff;
+            --light-gray: #f9f9f9;
+            --medium-gray: #eaeaea;
+            --dark-gray: #555555;
+            --text-dark: #333333;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* هدر */
+        .header {
+            background-color: var(--primary-white);
+            border-bottom: 5px solid var(--primary-red);
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+        }
+        
+        .restaurant-name {
+            color: var(--primary-red);
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tagline {
+            color: var(--dark-gray);
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+        
+        .main-title {
+            color: var(--text-dark);
+            font-size: 2.2rem;
+            margin: 25px 0;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .main-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 150px;
+            height: 3px;
+            background-color: var(--primary-red);
+        }
+        
+        /* بخش‌های منو */
+        .menu-section {
+            background-color: var(--primary-white);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-right: 5px solid var(--primary-red);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-title {
+            color: var(--primary-red);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed var(--medium-gray);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dotted var(--medium-gray);
+            transition: all 0.2s;
+        }
+        
+        .menu-item:hover {
+            background-color: var(--light-red);
+            padding-right: 10px;
+        }
+        
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .item-price {
+            color: var(--primary-red);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .note {
+            background-color: var(--light-red);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+            border-right: 3px solid var(--primary-red);
+        }
+        
+        /* فوتر */
+        .footer {
+            background-color: var(--primary-white);
+            border-top: 5px solid var(--primary-red);
+            padding: 30px 0;
+            margin-top: 40px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+        }
+        
+        .tax-notice {
+            background-color: var(--light-red);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 800px;
+            font-weight: 600;
+            color: var(--dark-red);
+            border: 2px dashed var(--primary-red);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 200px;
+        }
+        
+        .contact-icon {
+            background-color: var(--light-red);
+            color: var(--primary-red);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .contact-text {
+            font-weight: 500;
+        }
+        
+        .website {
+            color: var(--primary-red);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        
+        .website:hover {
+            text-decoration: underline;
+        }
+        
+        .contract-notice {
+            background-color: var(--light-red);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 600px;
+            font-weight: 600;
+            color: var(--dark-red);
+        }
+        
+        .hours {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        
+        .logo-footer {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        /* طراحی واکنش‌گرا */
+        @media (max-width: 768px) {
+            .restaurant-name {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .main-title {
+                font-size: 1.8rem;
+            }
+            
+            .menu-section {
+                padding: 20px 15px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- هدر -->
+        <header class="header">
+            <h1 class="restaurant-name">(هـ)</h1>
+            <p class="tagline">Taste of Persian Food</p>
+            <h2 class="main-title">منوی رستوران</h2>
+        </header>
+        
+        <!-- بخش خوراک‌ها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-utensils"></i> خوراک‌ها</h3>
+            <div class="menu-item">
+                <span class="item-name">خوراک کوکو سبزی</span>
+                <span class="item-price">۱۴۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک حلیم بادمجان</span>
+                <span class="item-price">۱۷۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک زبان</span>
+                <span class="item-price">۴۲۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک جوجه چینی</span>
+                <span class="item-price">۲۴۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">لازانیا</span>
+                <span class="item-price">۲۶۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">کوفته</span>
+                <span class="item-price">۱۷۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ماکارونی</span>
+                <span class="item-price">۱۸۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سبزیجات پخته</span>
+                <span class="item-price">۱۴۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ته‌چین مرغ قالبی</span>
+                <span class="item-price">۲۴۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک جوجه مخصوص</span>
+                <span class="item-price">۳۱۹٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک برگ گلداری مخصوص</span>
+                <span class="item-price">۵۹۳٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک مرغ</span>
+                <span class="item-price">۲۷۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک لقمه مخصوص</span>
+                <span class="item-price">۴۹۶٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک جوجه فیله هانی</span>
+                <span class="item-price">۳۳۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک ماهی قزل‌آلا</span>
+                <span class="item-price">۳۳۳٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خوراک ماهی کبابی</span>
+                <span class="item-price">۳۵۱٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">میرزا قاسمی</span>
+                <span class="item-price">۱۴۷٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش چلوکباب‌ها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-fire"></i> چلوکباب‌ها</h3>
+            <div class="menu-item">
+                <span class="item-name">چلوکباب لقمه مخصوص</span>
+                <span class="item-price">۵۴۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو جوجه مخصوص</span>
+                <span class="item-price">۳۶۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو جوجه فیله هانی</span>
+                <span class="item-price">۳۸۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلوکباب لقمه نگین‌دار</span>
+                <span class="item-price">۳۸۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلوکباب بختیاری</span>
+                <span class="item-price">۵۱۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلوکباب برگ گلداری مخصوص</span>
+                <span class="item-price">۶۴۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلوکباب سلطانی مخصوص گلدار</span>
+                <span class="item-price">۷۳۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلوکباب وزیری</span>
+                <span class="item-price">۵۳۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو جوجه ترش</span>
+                <span class="item-price">۳۶۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو جوجه کباب با استخوان</span>
+                <span class="item-price">۴۱۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو ماهی قزل‌آلا</span>
+                <span class="item-price">۳۷۲٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سبزی پلو با ماهی قزل‌آلا</span>
+                <span class="item-price">۳۸۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو ماهی کبابی</span>
+                <span class="item-price">۴۰۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سبزی پلو ماهی کبابی</span>
+                <span class="item-price">۴۰۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="note">
+                (تمامی غذاها به‌صورت خوراک، بدون برنج نیز ارائه می‌گردد.)
+            </div>
+        </section>
+        
+        <!-- بخش چلوگوشت‌ها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-drumstick-bite"></i> چلوگوشت‌ها</h3>
+            <div class="menu-item">
+                <span class="item-name">چلو گوشت</span>
+                <span class="item-price">۷۱۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">باقالی پلو با گوشت</span>
+                <span class="item-price">۷۵۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو ماهیچه</span>
+                <span class="item-price">۹۲۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">باقالی پلو با ماهیچه</span>
+                <span class="item-price">۹۴۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو گردن</span>
+                <span class="item-price">۸۸۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">باقالی پلو گردن</span>
+                <span class="item-price">۹۰۰٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش چلوخورش‌ها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-utensil-spoon"></i> چلوخورش‌ها</h3>
+            <div class="menu-item">
+                <span class="item-name">چلو خورش قیمه سیب‌زمینی</span>
+                <span class="item-price">۳۲۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو خورش قیمه بادمجان</span>
+                <span class="item-price">۳۲۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو خورش قورمه‌سبزی</span>
+                <span class="item-price">۳۲۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو خورش غوره بادمجان با مرغ</span>
+                <span class="item-price">۳۱۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو خورش فسنجان با مرغ</span>
+                <span class="item-price">۳۷۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">چلو خورش فسنجان با گوشت</span>
+                <span class="item-price">۴۵۵٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش خورش‌ها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-pot-food"></i> خورش‌ها</h3>
+            <div class="menu-item">
+                <span class="item-name">خورش قیمه سیب‌زمینی</span>
+                <span class="item-price">۲۶۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خورش قیمه بادمجان</span>
+                <span class="item-price">۲۷۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خورش قورمه‌سبزی</span>
+                <span class="item-price">۲۶۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خورش غوره بادمجان</span>
+                <span class="item-price">۲۶۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خورش فسنجان مرغ</span>
+                <span class="item-price">۳۱۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">خورش فسنجان گوشت</span>
+                <span class="item-price">۴۰۵٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش چلوها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-bowl-rice"></i> چلوها</h3>
+            <div class="menu-item">
+                <span class="item-name">چلوکره</span>
+                <span class="item-price">۱۷۴٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">زرشک‌پلو</span>
+                <span class="item-price">۲۱۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">باقالی‌پلو</span>
+                <span class="item-price">۲۱۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">شیرین‌پلو</span>
+                <span class="item-price">۲۲۸٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">آلبالوپلو</span>
+                <span class="item-price">۲۳۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سبزی‌پلو</span>
+                <span class="item-price">۲۰۶٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش چلو مرغ‌ها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-drumstick-bite"></i> چلو مرغ‌ها</h3>
+            <div class="menu-item">
+                <span class="item-name">چلومرغ</span>
+                <span class="item-price">۳۳۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">زرشک‌پلو مرغ</span>
+                <span class="item-price">۳۶۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">شیرین‌پلو مرغ</span>
+                <span class="item-price">۳۸۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">باقالی‌پلو مرغ</span>
+                <span class="item-price">۳۷۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">آلبالوپلو مرغ</span>
+                <span class="item-price">۴۰۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ته‌چین پلو مرغ</span>
+                <span class="item-price">۳۸۹٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش پیش‌غذا و دسر -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-seedling"></i> پیش‌غذا و دسر</h3>
+            <div class="menu-item">
+                <span class="item-name">شله زرد</span>
+                <span class="item-price">۹۸٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">دسرهای</span>
+                <span class="item-price">۱۱۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سوپ</span>
+                <span class="item-price">۹۲٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ژله</span>
+                <span class="item-price">۹۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ترشی</span>
+                <span class="item-price">۷۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ماست موسیر</span>
+                <span class="item-price">۹۳٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">ماست خیار</span>
+                <span class="item-price">۹۳٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سالاد شیرازی</span>
+                <span class="item-price">۸۵٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">زیتون پرورده</span>
+                <span class="item-price">۱۰۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سبزی خوردن</span>
+                <span class="item-price">۸۰٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">حمص</span>
+                <span class="item-price">۱۲۴٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش سالادها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-leaf"></i> سالادها</h3>
+            <div class="menu-item">
+                <span class="item-name">سالاد فصل</span>
+                <span class="item-price">۹۷٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سالاد کلم</span>
+                <span class="item-price">۹۸٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سالاد اندونزی</span>
+                <span class="item-price">۱۱۴٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سالاد ماکارونی</span>
+                <span class="item-price">۱۰۳٬۰۰۰ تومان</span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">سالاد مخصوص هانی</span>
+                <span class="item-price">۱۳۰٬۰۰۰ تومان</span>
+            </div>
+        </section>
+        
+        <!-- بخش نوشیدنی‌ها -->
+        <section class="menu-section">
+            <h3 class="section-title"><i class="fas fa-glass-water"></i> نوشیدنی‌ها</h3>
+            <div class="menu-item">
+                <span class="item-name">آب معدنی</span>
+                <span class="item-price"></span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">نوشابه بطری</span>
+                <span class="item-price"></span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">دوغ بطری</span>
+                <span class="item-price"></span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">نوشابه قوطی</span>
+                <span class="item-price"></span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">دلستر</span>
+                <span class="item-price"></span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">نوشابه خانواده</span>
+                <span class="item-price"></span>
+            </div>
+            <div class="menu-item">
+                <span class="item-name">دوغ خانواده</span>
+                <span class="item-price"></span>
+            </div>
+            <div class="note">
+                (قیمت نوشیدنی‌ها بر اساس تعرفه کارخانه سازنده محاسبه می‌شود.)
+            </div>
+        </section>
+        
+        <!-- اطلاعیه مالیات -->
+        <div class="tax-notice">
+            به مبالغ فوق ۱۰ درصد مالیات بر ارزش افزوده اضافه خواهد شد
+        </div>
+        
+        <!-- فوتر -->
+        <footer class="footer">
+            <div class="logo-footer">HANI</div>
+            <p class="tagline">Taste of Persian Food</p>
+            
+            <div class="contract-notice">
+                آماده عقد قرارداد با شرکت‌ها و سازمان‌ها
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="contact-text">وبسایت</div>
+                    <a href="http://www.hanifoods.com" class="website">www.hanifoods.com</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">آدرس</div>
+                    <div>تهران، خیابان ری، میدان قیام، مجموعه هانی</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">تلفن</div>
+                    <div>۳۸۴۵۷</div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-text">اینستاگرام</div>
+                    <div>hani.foods</div>
+                </div>
+            </div>
+            
+            <div class="hours">
+                بیرون‌بر حضوری و ارسال با پیک از ساعت ۱۰ الی ۲۲:۳۰ به‌صورت یکسره
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // افزودن انیمیشن‌های ساده برای آیتم‌های منو
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            menuItems.forEach((item, index) => {
+                // تاخیر برای انیمیشن
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(20px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, 100 + index * 30);
+            });
+            
+            // افزودن افکت hover به آیتم‌های منو
+            menuItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f8e8e8';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
